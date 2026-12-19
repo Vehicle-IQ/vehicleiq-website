@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vehicle IQ | Gives your vehicle a brain</title>
+<meta name="description" content="Vehicle IQ tracks what your car actually costs, emits, and needs. Fuel and charging costs, trip history, carbon emissions, and maintenance, modeled to your exact vehicle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="is-loading">
+
+<div class="loader" id="loader">
+  <div class="loader-inner">
+    <span class="loader-word">VEHICLE IQ</span>
+    <div class="loader-bar">
+      <div class="loader-bar-fill" id="loaderFill"></div>
+      <svg class="loader-car" id="loaderCar" viewBox="0 0 48 24" aria-hidden="true">
+        <path d="M4 18 L4 13 Q5 9 11 9 L16 9 Q19 4 26 4 L34 4 Q41 4 44 9 Q46 9 46 13 L46 18 Z" fill="#22C55E"/>
+        <circle cx="13" cy="18" r="4" fill="#0F0F0F"/>
+        <circle cx="37" cy="18" r="4" fill="#0F0F0F"/>
+      </svg>
+    </div>
+    <span class="loader-num" id="loaderNum">0</span>
+  </div>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+<div class="cursor-dot" aria-hidden="true"></div>
+
+<div class="atmosphere"></div>
+
+<header class="nav" id="nav">
+  <a href="#top" class="wordmark" data-cursor="link">
+    <img src="logo.png" alt="" class="logo-mark" onerror="this.style.display='none'">
+    VEHICLE IQ
+  </a>
+  <nav class="nav-links">
+    <a href="#problem" class="magnetic" data-cursor="link">Problem</a>
+    <a href="#differentiator" class="magnetic" data-cursor="link">Emissions</a>
+    <a href="#features" class="magnetic" data-cursor="link">Features</a>
+    <a href="#tech" class="magnetic" data-cursor="link">Tech</a>
+    <a href="https://vehicle-iq.github.io/vehicleiq-legal/" target="_blank" rel="noopener" class="magnetic" data-cursor="link">Privacy</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" id="heroSection">
+    <div class="hero-glow" id="heroGlow" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <p class="kicker reveal-load" style="--d:0ms">FOR IOS &middot; GAS, HYBRID &amp; EV</p>
+      <h1 class="reveal-load" style="--d:90ms">Gives your<br>vehicle a <em>brain</em>.</h1>
+      <p class="hero-sub reveal-load" style="--d:220ms">Vehicle IQ tracks what your car actually costs, emits, and needs, modeled to your exact make, model, year, and trim, calculated entirely on your phone. No cloud bill, no guessing.</p>
+    </div>
+    <div class="hero-art reveal-load" style="--d:160ms" id="heroArt" aria-hidden="true">
+      <svg viewBox="0 0 320 320" class="gauge-hero" id="gaugeSvg">
+        <circle class="gauge-track" cx="160" cy="160" r="130"/>
+        <circle class="gauge-fill" cx="160" cy="160" r="130"/>
+        <text x="160" y="150" class="gauge-num" text-anchor="middle">A</text>
+        <text x="160" y="182" class="gauge-label" text-anchor="middle">EMISSIONS GRADE</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="stack-section" id="problem">
+    <div class="stack-header">
+      <div>
+        <p class="eyebrow reveal">THE PROBLEM</p>
+        <h2 class="stack-heading reveal">Owning a car generates more information than anyone actually uses.</h2>
+      </div>
+    </div>
+    <div class="drive-strip reveal" id="driveStrip">
+      <svg viewBox="0 0 900 150" class="drive-svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <line x1="0" y1="120" x2="900" y2="120" class="illus-ground"/>
+        <g id="carGroup" class="car-group">
+          <path class="illus-car-body" d="M0 96 L0 76 Q3 62 18 60 L48 60 Q60 44 80 44 L130 44 Q150 44 161 60 L190 60 Q205 62 205 78 L205 96 Z"/>
+          <circle class="illus-car-wheel" cx="40" cy="98" r="15"/>
+          <circle class="illus-car-wheel" cx="163" cy="98" r="15"/>
+          <rect x="203" y="84" width="13" height="8" rx="2" class="illus-exhaust-pipe"/>
+          <circle class="exhaust-puff puff-1" cx="224" cy="82" r="6"/>
+          <circle class="exhaust-puff puff-2" cx="236" cy="66" r="7"/>
+          <circle class="exhaust-puff puff-3" cx="250" cy="48" r="8"/>
+        </g>
+      </svg>
+    </div>
+    <div class="card-grid">
+      <div class="mini-card reveal" data-cursor="link">
+        <svg class="mini-gauge" viewBox="0 0 80 80"><circle class="mg-track" cx="40" cy="40" r="32"/><circle class="mg-fill mg-fill-1" cx="40" cy="40" r="32"/></svg>
+        <h3>Money leaks quietly</h3>
+        <p>Gas prices swing by the week and charging rates swing by the state. Most people only notice what a mile actually costs once the tank is empty and the receipt is long gone.</p>
+      </div>
+      <div class="mini-card reveal" data-cursor="link">
+        <svg class="mini-gauge" viewBox="0 0 80 80"><circle class="mg-track" cx="40" cy="40" r="32"/><circle class="mg-fill mg-fill-2" cx="40" cy="40" r="32"/></svg>
+        <h3>Maintenance gets put off</h3>
+        <p>A warning light is easy to ignore for a few more weeks. Small problems left alone tend to become expensive ones, and by then there is no record of what was actually skipped.</p>
+      </div>
+      <div class="mini-card reveal" data-cursor="link">
+        <svg class="mini-gauge" viewBox="0 0 80 80"><circle class="mg-track" cx="40" cy="40" r="32"/><circle class="mg-fill mg-fill-3" cx="40" cy="40" r="32"/></svg>
+        <h3>Emissions stay invisible</h3>
+        <p>There is no easy way to see how a single trip, fill-up, or charging session adds up over a month, let alone how it compares to driving something else.</p>
+      </div>
+    </div>
+    <div class="stat-strip reveal">
+      <div class="stat-strip-text">
+        <span class="stat-num">28%</span>
+        <p>of all U.S. greenhouse gas emissions come from transportation, more than any other sector, per the EPA. Gas prices hit a record national average above $5 a gallon in 2022, per the EIA. Burn more gas and both numbers move together, more emissions, more spent at the pump.</p>
+      </div>
+      <div class="trend-wrap">
+        <svg class="trend-chart" viewBox="0 0 320 130" role="img" aria-label="Illustrative trend showing US transportation emissions and gas prices both rising over time">
+          <line x1="10" y1="110" x2="310" y2="110" class="trend-axis"/>
+          <polyline class="trend-line trend-line-emissions" points="10,100 60,92 110,85 160,70 210,55 260,35 310,15"/>
+          <polyline class="trend-line trend-line-gas" points="10,105 60,100 110,90 160,95 210,60 260,50 310,40"/>
+          <circle class="trend-dot trend-dot-emissions" cx="310" cy="15" r="4"/>
+          <circle class="trend-dot trend-dot-gas" cx="310" cy="40" r="4"/>
+          <text x="10" y="124" class="trend-year">1990</text>
+          <text x="310" y="124" class="trend-year" text-anchor="end">2022</text>
+        </svg>
+        <div class="trend-legend">
+          <span><i class="dot dot-emissions"></i>Emissions</span>
+          <span><i class="dot dot-gas"></i>Gas price</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT SAVES MONEY -->
+  <section class="stack-section" id="savings">
+    <div class="stack-header">
+      <div>
+        <p class="eyebrow reveal">WHY IT PAYS OFF</p>
+        <h2 class="stack-heading reveal">Every screen is built to save you <em>something</em>.</h2>
+      </div>
+      <svg class="theme-illustration reveal" viewBox="0 0 160 130" aria-hidden="true">
+        <line x1="14" y1="112" x2="146" y2="112" class="illus-ground"/>
+        <path class="plant-stem" d="M80 112 C81 95 77 80 80 64"/>
+        <path class="plant-leaf leaf-1" d="M0,0 C-13,-8 -13,-22 0,-30 C13,-22 13,-8 0,0 Z" transform="translate(78,98) rotate(-40)"/>
+        <path class="plant-leaf leaf-2" d="M0,0 C-13,-8 -13,-22 0,-30 C13,-22 13,-8 0,0 Z" transform="translate(82,78) rotate(38)"/>
+        <circle class="plant-bud" cx="80" cy="60" r="6"/>
+        <circle class="leaf-spark spark-1" cx="55" cy="50" r="2.5"/>
+        <circle class="leaf-spark spark-2" cx="105" cy="42" r="3"/>
+        <circle class="leaf-spark spark-3" cx="70" cy="30" r="2"/>
+      </svg>
+    </div>
+    <div class="card-grid">
+      <div class="mini-card reveal" data-cursor="link">
+        <svg class="mini-gauge" viewBox="0 0 80 80"><circle class="mg-track" cx="40" cy="40" r="32"/><circle class="mg-fill mg-fill-4" cx="40" cy="40" r="32"/></svg>
+        <h3>See your true cost per mile</h3>
+        <p>Fill-up and charging logs turn scattered receipts into a real cost trend, so you can actually see when a station, a route, or a habit is quietly costing more.</p>
+      </div>
+      <div class="mini-card reveal" data-cursor="link">
+        <svg class="mini-gauge" viewBox="0 0 80 80"><circle class="mg-track" cx="40" cy="40" r="32"/><circle class="mg-fill mg-fill-5" cx="40" cy="40" r="32"/></svg>
+        <h3>Choose the cheaper route</h3>
+        <p>Eco-routing compares alternatives before you leave and ranks them by estimated emissions, so a route with worse traffic does not quietly cost more in gas either.</p>
+      </div>
+      <div class="mini-card reveal" data-cursor="link">
+        <svg class="mini-gauge" viewBox="0 0 80 80"><circle class="mg-track" cx="40" cy="40" r="32"/><circle class="mg-fill mg-fill-6" cx="40" cy="40" r="32"/></svg>
+        <h3>Catch problems early</h3>
+        <p>A wear gauge that moves from green to amber to red turns a routine service into a decision you make on your own schedule, instead of a repair bill you did not see coming.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>TRACK YOUR COST</span><span>TRACK YOUR CARBON</span><span>TRACK YOUR CARE</span><span>ONE APP, YOUR VEHICLE</span>
+      <span>TRACK YOUR COST</span><span>TRACK YOUR CARBON</span><span>TRACK YOUR CARE</span><span>ONE APP, YOUR VEHICLE</span>
+    </div>
+  </div>
+
+  <!-- FEATURE: DASHBOARD (first) -->
+  <section class="feature" id="features">
+    <div class="feature-art reveal">
+      <div class="phone-frame">
+        <div class="phone-screen" data-label="DASHBOARD">
+          <img src="screenshots/dashboard.png" alt="Dashboard screen" onerror="this.parentElement.classList.add('img-error')">
+        </div>
+      </div>
+    </div>
+    <div class="feature-copy reveal" style="--d:120ms">
+      <p class="eyebrow">GARAGE &amp; DASHBOARD</p>
+      <h2>Built around <em>your</em> actual vehicle.</h2>
+      <p>Add any vehicle from a curated list of real makes, models, and trims. The dashboard adapts to how it runs, gas, hybrid, or EV, with full-to-full MPG tracking, charge-session efficiency, and a maintenance wear gauge that counts down by time and mileage.</p>
+    </div>
+  </section>
+
+  <!-- DIFFERENTIATOR: EMISSIONS REPORT CARD -->
+  <section class="feature feature-lead" id="differentiator">
+    <div class="feature-copy reveal">
+      <p class="eyebrow">THE DIFFERENTIATOR</p>
+      <h2>A monthly report card for your <em>carbon footprint</em>.</h2>
+      <p>Every fill-up, charge, and trip feeds an on-device emissions engine built on EPA combustion factors and eGRID2023 grid data for all 27 U.S. subregions, so an EV charged in one state is not scored the same as one charged in another. No cloud API, no per-request cost, no data leaving the phone.</p>
+      <ul class="check-list">
+        <li>Letter grade A to F against the average U.S. driver</li>
+        <li>Trees needed to offset, translated from EPA sequestration data</li>
+        <li>Six month trend, color-coded against your own baseline</li>
+        <li>Shareable branded summary card</li>
+      </ul>
+    </div>
+    <div class="feature-art reveal" style="--d:120ms">
+      <div class="phone-frame">
+        <div class="phone-screen" data-label="EMISSIONS REPORT CARD">
+          <img src="screenshots/emissions.png" alt="Emissions Report Card screen" onerror="this.parentElement.classList.add('img-error')">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURE: TRIPS -->
+  <section class="feature feature-reverse">
+    <div class="feature-art reveal">
+      <div class="phone-frame">
+        <div class="phone-screen" data-label="TRIP HISTORY">
+          <img src="screenshots/trips.png" alt="Trip history screen" onerror="this.parentElement.classList.add('img-error')">
+        </div>
+      </div>
+    </div>
+    <div class="feature-copy reveal" style="--d:120ms">
+      <p class="eyebrow">JOURNEY TRACKING</p>
+      <h2>Turn on tracking, get a <em>score</em> for every drive.</h2>
+      <p>Flip on auto-tracking and Vehicle IQ picks up each trip by GPS, no manual start button, and keeps running even if the app gets backgrounded. Every drive comes back scored 0 to 100 on smoothness, normalized per mile so one hard stop on a short trip does not tank the score, along with its own distance, route, and CO2 total.</p>
+    </div>
+  </section>
+
+  <!-- FEATURE: FUEL -->
+  <section class="feature">
+    <div class="feature-art reveal">
+      <div class="phone-frame">
+        <div class="phone-screen" data-label="FUEL &amp; CHARGING">
+          <img src="screenshots/fuel.png" alt="Fuel and charging log screen" onerror="this.parentElement.classList.add('img-error')">
+        </div>
+      </div>
+    </div>
+    <div class="feature-copy reveal" style="--d:120ms">
+      <p class="eyebrow">FUEL &amp; CHARGING</p>
+      <h2>Log a fill-up in <em>seconds</em>.</h2>
+      <p>Gas and diesel fill-ups calculate real MPG using a full-to-full method instead of rough tank-capacity math. EV charge sessions log kWh, cost, and speed to produce an honest mi/kWh efficiency number.</p>
+    </div>
+  </section>
+
+  <!-- FEATURE: ECO-ROUTING -->
+  <section class="feature feature-reverse">
+    <div class="feature-art reveal">
+      <div class="phone-frame">
+        <div class="phone-screen" data-label="ECO-SCORE &amp; ROUTING">
+          <img src="screenshots/eco-routing.png" alt="Eco-Score and eco-routing screen" onerror="this.parentElement.classList.add('img-error')">
+        </div>
+      </div>
+    </div>
+    <div class="feature-copy reveal" style="--d:120ms">
+      <p class="eyebrow">DRIVING &amp; ROUTING</p>
+      <h2>See the <em>greenest</em> route before you drive it.</h2>
+      <p>Enter a start and destination and Vehicle IQ pulls route alternatives through the Google Routes API, ranking each by estimated CO2, distance, and time. The greenest option is flagged automatically, along with exactly how much it saves against the highest-emission alternative.</p>
+    </div>
+  </section>
+
+  <!-- FEATURE: MAINTENANCE -->
+  <section class="feature">
+    <div class="feature-art reveal">
+      <div class="phone-frame">
+        <div class="phone-screen" data-label="MAINTENANCE">
+          <img src="screenshots/maintenance.png" alt="Maintenance tracking screen" onerror="this.parentElement.classList.add('img-error')">
+        </div>
+      </div>
+    </div>
+    <div class="feature-copy reveal" style="--d:120ms">
+      <p class="eyebrow">MAINTENANCE &amp; STATIONS</p>
+      <h2>Nothing sneaks up on you.</h2>
+      <p>Log service history and watch a wear gauge move from green to amber to red as a service item comes due. Nearby gas stations and EV chargers show up side by side, tap to navigate through Google Places.</p>
+    </div>
+  </section>
+
+  <!-- GALLERY: PINNED HORIZONTAL SCROLL -->
+  <section class="gallery-pin" id="gallery">
+    <div class="gallery-sticky">
+      <p class="eyebrow gallery-eyebrow">MORE OF THE APP</p>
+      <div class="gallery-track">
+        <div class="gallery-item">
+          <div class="phone-frame phone-frame-sm">
+            <div class="phone-screen" data-label="GARAGE">
+              <img src="screenshots/garage.png" alt="Garage screen" onerror="this.parentElement.classList.add('img-error')">
+            </div>
+          </div>
+          <p>Multi-vehicle garage</p>
+        </div>
+        <div class="gallery-item">
+          <div class="phone-frame phone-frame-sm">
+            <div class="phone-screen" data-label="NEARBY STATIONS">
+              <img src="screenshots/gas-stations.png" alt="Nearby gas stations and chargers screen" onerror="this.parentElement.classList.add('img-error')">
+            </div>
+          </div>
+          <p>Nearby gas and charging</p>
+        </div>
+        <div class="gallery-item">
+          <div class="phone-frame phone-frame-sm">
+            <div class="phone-screen" data-label="SETTINGS">
+              <img src="screenshots/settings.png" alt="Settings screen" onerror="this.parentElement.classList.add('img-error')">
+            </div>
+          </div>
+          <p>Account &amp; legal</p>
+        </div>
+        <div class="gallery-item">
+          <div class="phone-frame phone-frame-sm">
+            <div class="phone-screen" data-label="IN-APP NAVIGATION">
+              <img src="screenshots/navigation.png" alt="In-app turn by turn navigation screen" onerror="this.parentElement.classList.add('img-error')">
+            </div>
+          </div>
+          <p>In-app navigation, in progress</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT'S NEXT -->
+  <section class="stack-section" id="next">
+    <p class="eyebrow reveal">WHAT'S NEXT</p>
+    <h2 class="stack-heading reveal">Two features already on the roadmap.</h2>
+    <div class="card-grid card-grid-2">
+      <div class="mini-card reveal" data-cursor="link">
+        <svg class="mini-gauge" viewBox="0 0 80 80"><circle class="mg-track" cx="40" cy="40" r="32"/><circle class="mg-fill mg-fill-1" cx="40" cy="40" r="32"/></svg>
+        <h3>Live OBD-II data</h3>
+        <p>A Bluetooth connection to a standard ELM327 dongle pulls real-time engine data, turning check-engine codes and live sensor readings into something a driver can actually read.</p>
+      </div>
+      <div class="mini-card reveal" data-cursor="link" style="--d:100ms">
+        <svg class="mini-gauge" viewBox="0 0 80 80"><circle class="mg-track" cx="40" cy="40" r="32"/><circle class="mg-fill mg-fill-4" cx="40" cy="40" r="32"/></svg>
+        <h3>Fleet mode for teams</h3>
+        <p>A business tier that rolls the same cost, maintenance, and emissions tracking up across an entire fleet of vehicles instead of just one.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RELEASE -->
+  <section class="release">
+    <div class="release-text reveal">
+      <img src="logo.png" alt="" class="release-logo" onerror="this.style.display='none'">
+      <p class="eyebrow">COMING SOON</p>
+      <h2>Landing on the <em>App Store</em>.</h2>
+      <p>Vehicle IQ is still in active development ahead of release.</p>
+    </div>
+    <div class="release-odometer reveal" style="--d:100ms" aria-label="Expected July 2027">
+      <span class="od-digit">0</span><span class="od-digit">7</span><span class="od-sep">/</span><span class="od-digit">2</span><span class="od-digit">0</span><span class="od-digit">2</span><span class="od-digit">7</span>
+    </div>
+  </section>
+
+  <!-- TECH -->
+  <section class="tech" id="tech">
+    <p class="eyebrow reveal">BUILT WITH</p>
+    <div class="tech-grid reveal">
+      <span>Expo &amp; React Native</span>
+      <span>TypeScript</span>
+      <span>Supabase</span>
+      <span>Google Maps Platform</span>
+      <span>EPA &amp; eGRID2023 emissions data</span>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="team reveal">
+    <p class="section-line">Built by students, out of a simple belief: everyday transportation should not be a mystery, what it costs, what it emits, and what it needs next.</p>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <span>&copy; 2026 Vehicle IQ</span>
+  <div class="footer-links">
+    <a href="https://vehicle-iq.github.io/vehicleiq-legal/" target="_blank" rel="noopener" class="magnetic" data-cursor="link">Privacy Policy</a>
+    <a href="https://vehicle-iq.github.io/vehicleiq-legal/" target="_blank" rel="noopener" class="magnetic" data-cursor="link">Terms of Service</a>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.26/dist/lenis.css">
+<script src="https://unpkg.com/lenis@1.3.26/dist/lenis.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

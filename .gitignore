@@ -1,0 +1,5 @@
+.vercel
+.DS_Store
+# Show a real location. Keep these out of the public repo.
+screenshots/navigation.png
+screenshots/gas-stations.png
