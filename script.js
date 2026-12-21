@@ -57,7 +57,7 @@ function update() {
   $('#eco-out').textContent = f.step < 1 ? (+eco.value).toFixed(1) : eco.value;
   $('#mi-out').textContent = (+mi.value).toLocaleString('en-US');
   $('#verdict').textContent = words;
-  $('#detail').textContent = `${Math.round(kg).toLocaleString('en-US')} kg, against ${AVERAGE} for an average car.`;
+  $('#detail').textContent = `${Math.round(kg).toLocaleString('en-US')} kg a month, against ${AVERAGE} for an average car.`;
   if (grade !== letter) {
     letter = grade;
     const el = $('#letter'); el.textContent = grade; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
@@ -83,15 +83,18 @@ once($('.ring'), () => { seen = true; update(); }, 0.4);
 
 // Features: one phone that changes screen beside the text. On phones each feature has its own.
 const ALT = {
-  trips: 'Trips screen with an eco score of 92 and a list of recent drives',
-  fuel: 'Fuel screen with the mileage of the last six tanks',
+  trips: 'A drive on a map with an eco score of 92 and the one spot where the car slowed down hard',
+  fuel: 'Fuel screen with average mileage, fuel cost a mile and the last six tanks',
   routes: 'Three routes on a map, with the time, distance and CO₂ of each',
-  emissions: 'Emissions screen with an A grade for the month',
+  emissions: 'Emissions screen with a B grade for the recent pace and the last six months of CO₂',
+  recap: 'Month in Motion showing 806 miles in November above a car on a winding road',
   maintenance: 'Maintenance screen with a tire rotation overdue and an oil change coming up',
 };
 const picture = name => {
   const p = document.createElement('picture');
-  p.innerHTML = `<source srcset="img/${name}-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/${name}-light.webp" width="720" height="1565" loading="lazy" alt="${ALT[name]}">`;
+  // Month in Motion looks the same in light and dark.
+  const one = name === 'recap', dark = one ? '' : `<source srcset="img/${name}-dark.webp" media="(prefers-color-scheme: dark)">`;
+  p.innerHTML = `${dark}<img src="img/${name}${one ? '' : '-light'}.webp" width="720" height="1565" loading="lazy" alt="${ALT[name]}">`;
   return p;
 };
 const stage = $('.feat-stage .phone');

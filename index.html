@@ -40,7 +40,7 @@
       </div>
     </div>
     <div class="phone hero-phone">
-      <picture><source srcset="img/home-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/home-light.webp" width="720" height="1565" alt="Vehicle IQ home screen showing 31.4 miles per gallon, 196 kilograms of CO₂ and 66 dollars of fuel this month"></picture>
+      <picture><source srcset="img/home-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/home-light.webp" width="720" height="1565" alt="Vehicle IQ home screen showing 31.2 miles per gallon, a tire rotation that is due, and 196 kilograms of CO₂ and 66 dollars of fuel this month"></picture>
     </div>
   </div>
 </div>
@@ -49,7 +49,7 @@
   <section class="grade wrap" id="grade" aria-labelledby="grade-h">
     <div class="grade-copy">
       <h2 id="grade-h" class="rise">What grade would your car get?</h2>
-      <p class="lead rise" style="--i:1">The app grades your CO₂ each month against an average U.S. driver. Set your numbers to see yours.</p>
+      <p class="lead rise" style="--i:1">The app grades your recent CO₂ against an average U.S. driver. Set your numbers to see yours.</p>
       <form class="controls rise" style="--i:2" id="calc">
         <fieldset class="pills">
           <legend>What it runs on</legend>
@@ -66,9 +66,9 @@
     <div class="result rise" style="--i:3">
       <div class="ring">
         <canvas class="grain" data-grain="ring" aria-hidden="true"></canvas>
-        <div class="ring-text"><strong id="letter">B</strong><span>this month</span></div>
+        <div class="ring-text"><strong id="letter">B</strong><span>at this pace</span></div>
       </div>
-      <p aria-live="polite"><b id="verdict">Below average CO₂</b><span id="detail">317 kg, against 383 for an average car.</span></p>
+      <p aria-live="polite"><b id="verdict">Below average CO₂</b><span id="detail">317 kg a month, against 383 for an average car.</span></p>
     </div>
   </section>
 
@@ -78,23 +78,27 @@
       <div class="feat-list">
         <article data-shot="trips">
           <h3>A score for every drive</h3>
-          <p>Turn on tracking and your drives are recorded for you, even with your phone locked. Each one gets an eco score out of 100 for how smoothly you drove.</p>
+          <p>Turn on tracking and your drives are recorded for you, even with your phone locked. Each one gets an eco score out of 100, and a map shows where you braked or sped up hard.</p>
         </article>
         <article data-shot="fuel">
           <h3>Your real mileage</h3>
-          <p>Log a fill-up and see what you actually get between full tanks, and what each one cost. Charging an electric car works the same way, in miles per kWh.</p>
+          <p>Take a photo of the pump and your odometer to fill in the numbers, then see what you really get from each tank and what a mile costs. A new car starts with its EPA rating. Charging works the same way, in miles per kWh.</p>
         </article>
         <article data-shot="routes">
           <h3>The route that burns less</h3>
           <p>Compare routes by time, distance and CO₂ before you leave, see what the others would cost you, then follow spoken directions.</p>
         </article>
         <article data-shot="emissions">
-          <h3>A monthly CO₂ grade</h3>
-          <p>An A to F grade built on EPA figures. Electric cars are graded on the power grid in your part of the country, because charging is cleaner in some places than others.</p>
+          <h3>A fair CO₂ grade</h3>
+          <p>An A to F grade for how you’ve been driving lately, built on EPA figures and easy to share. Electric cars are graded on the power grid in your part of the country, because charging is cleaner in some places than others.</p>
+        </article>
+        <article data-shot="recap">
+          <h3>Your month in motion</h3>
+          <p>When a month ends, look back at it in a short animated story: how far you went, your best tank and more. Share the summary if you like.</p>
         </article>
         <article data-shot="maintenance">
           <h3>Service before it’s overdue</h3>
-          <p>Log an oil change or a tire rotation, choose when you want the next one, and get a reminder by miles or by date.</p>
+          <p>Log an oil change or a tire rotation, choose when you want the next one, and get a reminder by miles or by date. Anything due soon also shows on the app’s Home screen.</p>
         </article>
       </div>
       <div class="feat-stage" aria-hidden="true"><div class="phone"></div></div>
@@ -103,10 +107,11 @@
 
   <section class="privacy wrap" id="privacy" aria-labelledby="priv-h">
     <h2 id="priv-h" class="rise">Your drives are yours.</h2>
-    <div class="cols">
+    <div class="cols four">
       <div class="rise"><h3>Tracking is off until you turn it on</h3><p>Drives are only recorded while tracking is on, and you can switch it off at any time.</p></div>
-      <div class="rise" style="--i:1"><h3>Saved to your account</h3><p>Your cars, trips and fill-ups are stored online in your account, so they’re still there if you change phones. Only you can see them in the app.</p></div>
-      <div class="rise" style="--i:2"><h3>Delete it all in the app</h3><p>Deleting your account in Settings also deletes your cars, trips and records. <a href="https://vehicle-iq.github.io/vehicleiq-legal/privacy-policy.html">Read the privacy policy</a></p></div>
+      <div class="rise" style="--i:1"><h3>Maps and photos stay on your phone</h3><p>The route of each recorded drive is kept on your phone and erased when you sign out. Photos of the pump or odometer are read on your phone, and the app never saves or sends them.</p></div>
+      <div class="rise" style="--i:2"><h3>Records saved to your account</h3><p>Your cars, fill-ups and trips, including where each trip started and ended, are stored online so they’re still there if you change phones. Only you can see them in the app.</p></div>
+      <div class="rise" style="--i:3"><h3>Delete it all in the app</h3><p>Deleting your account in Settings also deletes your cars, trips and records. <a href="https://vehicle-iq.github.io/vehicleiq-legal/privacy-policy.html">Read the privacy policy</a></p></div>
     </div>
   </section>
 
@@ -123,7 +128,7 @@
   <canvas class="grain" data-grain="fold" data-edge="0.82" data-edge-narrow="0.86" aria-hidden="true"></canvas>
   <div class="wrap end-in">
     <p class="end-big rise">Coming to iPhone in July 2027.</p>
-    <p class="rise" style="--i:1">Built by students who think you should know what your car really costs.</p>
+    <p class="rise" style="--i:1">Built by students who think you should know what your car really costs. You can look around with sample cars before you make an account.</p>
   </div>
 </section>
 <footer class="foot wrap">
