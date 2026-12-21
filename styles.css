@@ -51,8 +51,10 @@ h1 { font-weight: 600; font-size: clamp(2.75rem, 6vw, 5.4rem); line-height: 1; l
 .btn:active { scale: .97; }
 .btn-light { background: #fff; color: #0b3b26; }
 
-.phone { position: relative; background: var(--bezel); padding: 2.6%; border-radius: 15.5% / 7.2%; box-shadow: 0 40px 70px -24px rgb(2 22 14 / .55), 0 4px 14px rgb(2 22 14 / .2); aspect-ratio: 760 / 1605; overflow: hidden; }
-.phone picture, .phone img { width: 100%; }
+.phone { position: relative; background: var(--bezel); border-radius: 15.5% / 7.2%; box-shadow: 0 40px 70px -24px rgb(2 22 14 / .55), 0 4px 14px rgb(2 22 14 / .2); aspect-ratio: 760 / 1605; overflow: hidden; }
+/* Padding here is a share of the phone's own width, so the frame is even on all sides. */
+.phone picture { position: absolute; inset: 0; padding: 2.6%; }
+.phone img { width: 100%; }
 .phone img { border-radius: 13.5% / 6.2%; }
 .phone::after { content: ""; position: absolute; left: 50%; top: 3.1%; width: 27%; height: 3.5%; translate: -50%; background: #000; border-radius: 99px; }
 .hero-phone { width: min(100%, 330px, 37svh); min-width: 250px; justify-self: center; margin-block: 8px 24px; }
@@ -102,7 +104,7 @@ input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 
 .feat-list p { margin-top: 12px; color: var(--muted); max-width: 40ch; font-size: 1.2rem; }
 .js .feat-list article:not(.on) { opacity: .35; }
 .feat-stage .phone { position: sticky; top: max(24px, calc(50vh - min(340px, 45vh))); width: min(320px, 42.5vh); margin-inline: auto; }
-.feat-stage picture { position: absolute; inset: 2.6% auto auto 2.6%; width: 94.8%; opacity: 0; translate: 0 14px; transition: opacity .28s var(--ease), translate .42s var(--ease); }
+.feat-stage picture { opacity: 0; translate: 0 14px; transition: opacity .28s var(--ease), translate .42s var(--ease); }
 .feat-stage picture.on { opacity: 1; translate: 0; }
 .feat-list .phone { display: none; }
 html:not(.js) .feat-stage { display: none; }
