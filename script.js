@@ -88,6 +88,8 @@ const ALT = {
   routes: 'Three routes on a map, with the time, distance and CO₂ of each',
   emissions: 'Emissions screen with a B grade for the recent pace and the last six months of CO₂',
   recap: 'Month in Motion showing 806 miles in November above a car on a winding road',
+  lock: 'iPhone Lock Screen showing a trip being recorded, with its time, miles and an End trip button',
+  widgets: 'iPhone Home Screen with widgets for CO₂ this month, miles per gallon, starting a trip and logging a fill-up',
   maintenance: 'Maintenance screen with a tire rotation overdue and an oil change coming up',
 };
 const picture = name => {
