@@ -83,7 +83,7 @@ once($('.ring'), () => { seen = true; update(); }, 0.4);
 
 // Features: one phone that changes screen beside the text. On phones each feature has its own.
 const ALT = {
-  trips: 'A drive on a map with an eco score of 92 and the one spot where the car slowed down hard',
+  trips: 'A drive with an eco score of 92, the spot on the map where the car slowed down hard, and a tip to leave more room at speed',
   fuel: 'Fuel screen with average mileage, fuel cost a mile and the last six tanks',
   routes: 'Three routes on a map, with the time, distance and CO₂ of each',
   emissions: 'Emissions screen with a B grade for the recent pace and the last six months of CO₂',
