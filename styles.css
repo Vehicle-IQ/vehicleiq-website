@@ -4,14 +4,14 @@
 /* Same colors as the app (Theme.swift) */
 :root {
   --bg: #fff; --ink: #0b2118; --muted: #52655b; --line: #e1eae4; --accent: #0b7a45;
-  --button: #0b3b26; --button-ink: #fff; --track: #e4eee7; --field: #f0f5f1; --bezel: #0d1512;
+  --button: #0b3b26; --button-ink: #fff; --track: #e4eee7; --field: #f0f5f1; --bezel: #0d1512; --soft: #93a99d;
   --ease: cubic-bezier(.215, .61, .355, 1);
   --display: "Red Hat Display", ui-rounded, system-ui, sans-serif;
   --text: "Red Hat Text", system-ui, sans-serif;
   --gap: clamp(96px, 13vw, 184px);
 }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #0a1711; --ink: #eef7f0; --muted: #9db2a5; --line: #1e3127; --accent: #6fdb98; --button: #c9f4d6; --button-ink: #06281a; --track: #182a20; --field: #12231a; --bezel: #22332a; }
+  :root { --bg: #0a1711; --ink: #eef7f0; --muted: #9db2a5; --line: #1e3127; --accent: #6fdb98; --button: #c9f4d6; --button-ink: #06281a; --track: #182a20; --field: #12231a; --bezel: #22332a; --soft: #5f7a6c; }
 }
 
 * { box-sizing: border-box; margin: 0; }
@@ -45,6 +45,7 @@ p { text-wrap: pretty; }
 .hero { min-height: min(100svh, 980px); display: flex; flex-direction: column; padding-bottom: 48px; }
 .hero-in { flex: 1; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 48px; align-items: center; }
 h1 { font-weight: 600; font-size: clamp(2.75rem, 6vw, 5.4rem); line-height: 1; letter-spacing: -.04em; max-width: 10.5ch; }
+h1 span { display: block; }
 .hero-copy > p { margin-top: 24px; font-size: clamp(1.125rem, 1.5vw, 1.3rem); max-width: 34ch; }
 .hero-act { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 36px; font-weight: 600; font-size: 1rem; }
 .btn { display: inline-flex; align-items: center; min-height: 54px; padding: 0 28px; border-radius: 99px; font-weight: 700; text-decoration: none; transition: scale .15s var(--ease); }
@@ -62,6 +63,37 @@ h1 { font-weight: 600; font-size: clamp(2.75rem, 6vw, 5.4rem); line-height: 1; l
 /* The page rides over the hero like the sheet on the app's Home screen */
 main { position: relative; background: var(--bg); border-radius: clamp(32px, 5vw, 64px) clamp(32px, 5vw, 64px) 0 0; margin-top: -48px; padding-block: var(--gap); display: grid; gap: var(--gap); }
 section { scroll-margin-top: 48px; }
+
+/* Two reasons, each with a graph */
+.why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px clamp(48px, 8vw, 120px); margin-top: 64px; }
+.why article { display: grid; grid-template-rows: subgrid; grid-row: span 3; gap: 0; }
+.why h3 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); font-weight: 600; letter-spacing: -.02em; }
+.why article > p { margin-top: 12px; color: var(--muted); max-width: 40ch; }
+.why figure { margin-top: 36px; display: flex; flex-direction: column; }
+.why figcaption { font-weight: 600; font-size: 1rem; margin-bottom: 20px; }
+.why .gap { margin-top: auto; padding-top: 28px; color: var(--muted); }
+.why .gap b { color: var(--ink); }
+.why .fine { margin-top: 48px; }
+.bars { display: grid; gap: 28px; }
+.bars > div { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 10px; }
+.bars span { color: var(--muted); }
+.bars b, .lines b { font: 600 1.6rem/1 var(--display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.bars i { grid-column: 1 / -1; height: 44px; width: var(--w); border-radius: 12px; background: var(--accent); transform-origin: left; }
+.bars .hard i { background: var(--soft); }
+.lines { display: grid; grid-template-columns: 1fr auto; column-gap: 14px; }
+.lines svg { grid-area: 1 / 1; width: 100%; height: 190px; overflow: visible; border-bottom: 1px solid var(--line); }
+.lines path { fill: none; }
+.lines .l { stroke: var(--accent); stroke-width: 4; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.lines .l.hard { stroke: var(--soft); }
+.lines .between { fill: var(--track); }
+.lines > p { grid-area: 1 / 2; display: grid; gap: 4px; align-self: start; color: var(--muted); font-size: 1rem; line-height: 1.2; }
+.lines b { font-size: 1.35rem; color: var(--ink); }
+.end-smooth { margin-top: 56px; }
+.axis { grid-area: 2 / 1; display: flex; justify-content: space-between; margin-top: 10px; color: var(--muted); font-size: 1rem; }
+.js .why .bars i { scale: 0 1; }
+.js .why .in .bars i { scale: 1; transition: scale .9s var(--ease) .25s; }
+.js .why .between { opacity: 0; }
+.js .why .in .between { opacity: 1; transition: opacity .5s var(--ease) .9s; }
 
 .grade { display: grid; grid-template-columns: 1fr 1fr; gap: 48px clamp(48px, 8vw, 120px); align-items: center; }
 .lead { margin-top: 20px; color: var(--muted); font-size: 1.2rem; max-width: 42ch; }
@@ -142,7 +174,8 @@ html:not(.js) .feat-stage { display: none; }
   .hero-copy > p { max-width: 23ch; }
   .hero-phone { width: 270px; margin-bottom: -150px; }
   .hero { min-height: 0; }
-  .grade, .feat-grid { grid-template-columns: 1fr; }
+  .grade, .feat-grid, .why-grid { grid-template-columns: 1fr; }
+  .why-grid { margin-top: 48px; }
   .feat-stage { display: none; }
   .feat-list { display: grid; gap: 88px; margin-top: 48px; }
   .feat-list article { min-height: 0; }
@@ -155,5 +188,6 @@ html:not(.js) .feat-stage { display: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .js .rise { opacity: 1; translate: 0; }
+  .js .rise, .js .why .between { opacity: 1; translate: 0; }
+  .js .why .bars i { scale: 1; }
 }
